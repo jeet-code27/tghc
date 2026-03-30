@@ -123,9 +123,7 @@ export default function HeroSection() {
               })}
             </div>
 
-            {/* Gradient Fade Masks */}
-            <div className="pointer-events-none absolute left-0 right-0 top-0 h-10 bg-gradient-to-b from-[#FDFAF5] to-transparent z-[2]" />
-            <div className="pointer-events-none absolute left-0 right-0 bottom-0 h-10 bg-gradient-to-t from-[#FDFAF5] to-transparent z-[2]" />
+           
           </div>
         </div>
       </div>
