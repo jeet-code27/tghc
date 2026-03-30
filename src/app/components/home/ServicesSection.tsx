@@ -40,7 +40,7 @@ export default function ServicesSection() {
   };
 
   return (
-    <section className="w-full py-24 pb-32" style={{ background: "#FDFAF5" }}>
+    <section className="w-full py-12 pb-10 md:py-24 md:pb-28" style={{ background: "#FDFAF5" }}>
       <div className="max-w-[1240px] mx-auto px-6">
         
         {/* ── Header Area ── */}

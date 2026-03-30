@@ -182,6 +182,9 @@ export default function MicrostepsSection() {
   // ── Wheel handler ──
   useEffect(() => {
     const fn = (e: WheelEvent) => {
+      // Disable scroll lock completely on mobile devices
+      if (window.innerWidth < 768) return;
+      
       const consumed = tryAdvance(e.deltaY > 0 ? "down" : "up");
       if (consumed) e.preventDefault();
     };
@@ -194,6 +197,8 @@ export default function MicrostepsSection() {
   useEffect(() => {
     const onStart = (e: TouchEvent) => { touchStartY.current = e.touches[0].clientY; };
     const onMove = (e: TouchEvent) => {
+      // Disable touch hacking completely on mobile devices
+      if (window.innerWidth < 768) return;
       if (!isLockedRef.current) return;
       const d = touchStartY.current - e.touches[0].clientY;
       const idx = activeIndexRef.current;
@@ -202,6 +207,7 @@ export default function MicrostepsSection() {
       if (d < 0 && idx > -1) e.preventDefault();
     };
     const onEnd = (e: TouchEvent) => {
+      if (window.innerWidth < 768) return;
       const d = touchStartY.current - e.changedTouches[0].clientY;
       if (Math.abs(d) < 40) return;
       tryAdvance(d > 0 ? "down" : "up");
@@ -223,8 +229,8 @@ export default function MicrostepsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full overflow-hidden"
-      style={{ height: "100dvh", minHeight: "650px", backgroundColor: "#FDFAF5" }}
+      className="relative w-full overflow-hidden min-h-[600px] md:h-[100dvh] flex flex-col justify-center py-10 md:py-0"
+      style={{ backgroundColor: "#FDFAF5" }}
     >
       {/* Per-step bg tint */ }
       <div
@@ -275,7 +281,7 @@ export default function MicrostepsSection() {
           </div>
 
           {/* ── Scrolling cards ── */}
-          <div className="relative flex-1 min-h-0 overflow-hidden">
+          <div className="relative flex-1 min-h-[300px] md:min-h-0 overflow-hidden w-full max-w-[500px] mx-auto md:max-w-none">
             {steps.map((step, i) => {
               const CardIcon = step.Icon;
 
@@ -303,15 +309,13 @@ export default function MicrostepsSection() {
                   style={{ transform: `translateY(${ty})`, opacity: alpha, zIndex: z }}
                 >
                   <div
-                    className="absolute bottom-12 left-0 right-0 mx-0 rounded-3xl shadow-sm border"
+                    className="absolute md:bottom-12 top-0 md:top-auto left-0 right-0 mx-0 rounded-3xl shadow-sm border flex flex-col"
                     style={{
                       backgroundColor: "#FFFFFF",
                       borderColor: "rgba(45, 80, 22, 0.08)",
-                      top: "auto",
-                      height: "320px",
                     }}
                   >
-                    <div className="flex flex-col justify-between h-full px-8 py-8">
+                    <div className="flex flex-col flex-1 justify-between h-full p-6 sm:p-7 md:p-8 md:h-[320px]">
                       {/* Title row */}
                       <div className="flex flex-col gap-4">
                         <div className="flex items-center gap-3">

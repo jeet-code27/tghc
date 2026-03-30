@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Link from "next/link";
 
 const words = [
   { label: "healthier",       emoji: "🌿", color: "#2D5016", bg: "#E8F0DC", border: "#A1C97A" },
@@ -14,22 +15,17 @@ const words = [
 const doubled = [...words, ...words];
 const N = words.length;
 
-const ITEM_H   = 88;
-const GAP      = 12;
-const SLOT     = ITEM_H + GAP;
-const WINDOW_H = SLOT * 3 - GAP;
-
 export default function HeroSection() {
-  const [activeIndex,    setActiveIndex]    = useState(0);
-  const [displayIndex,   setDisplayIndex]   = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [displayIndex, setDisplayIndex] = useState(0);
   const [skipTransition, setSkipTransition] = useState(false);
   const isResettingRef = useRef(false);
 
   useEffect(() => {
     const id = setInterval(() => {
       if (isResettingRef.current) return;
-      setDisplayIndex(d => d + 1);
-      setActiveIndex(a => (a + 1) % N);
+      setDisplayIndex((d) => d + 1);
+      setActiveIndex((a) => (a + 1) % N);
     }, 2200);
     return () => clearInterval(id);
   }, []);
@@ -39,235 +35,131 @@ export default function HeroSection() {
       isResettingRef.current = true;
       const t = setTimeout(() => {
         setSkipTransition(true);
-        setDisplayIndex(d => d - N);
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          setSkipTransition(false);
-          isResettingRef.current = false;
-        }));
+        setDisplayIndex((d) => d - N);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            setSkipTransition(false);
+            isResettingRef.current = false;
+          })
+        );
       }, 580);
       return () => clearTimeout(t);
     }
   }, [displayIndex]);
 
-  const offset = displayIndex * SLOT - SLOT;
+  // Using a strict 100px mathematical slot grid for everything
+  // This physically guarantees 0 vertical misalignment between the text and active bubble
+  const offset = displayIndex * 100 - 100;
 
   return (
-    <>
-      <section
-        style={{
-          width: "100%",
-          background: "#FDFAF5",
-          position: "relative",
-          overflow: "hidden",
-          boxSizing: "border-box",
-        }}
-      >
-        {/* bg blobs — one section, one bg */}
-        <div style={{ pointerEvents: "none", position: "absolute", inset: 0 }} aria-hidden="true">
-          <div style={{ position: "absolute", width: 620, height: 620, top: -160, left: -200, borderRadius: "50%", background: "radial-gradient(circle,rgba(123,179,68,0.13) 0%,transparent 70%)" }} />
-          <div style={{ position: "absolute", width: 460, height: 460, bottom: "20%", right: -100, borderRadius: "50%", background: "radial-gradient(circle,rgba(45,80,22,0.08) 0%,transparent 70%)" }} />
-        </div>
+    <section className="relative w-full bg-[#FDFAF5] overflow-hidden min-h-screen pt-32 box-border">
+      {/* ── Background Blobs ── */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div className="absolute w-[620px] h-[620px] -top-40 -left-50 rounded-full bg-[radial-gradient(circle,rgba(123,179,68,0.13)_0%,transparent_70%)]" />
+        <div className="absolute w-[460px] h-[460px] bottom-[20%] -right-24 rounded-full bg-[radial-gradient(circle,rgba(45,80,22,0.08)_0%,transparent_70%)]" />
+      </div>
 
-        {/* ── PART 1: Slider — takes full 100vh, slider row centered ── */}
-        <div
-          style={{
-            minHeight: "650px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "0 24px",
-            boxSizing: "border-box",
-            position: "relative",
-            zIndex: 10,
-          }}
-        >
-          {/* Headline + slider row */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              flexWrap: "wrap",
-              gap: "16px",
-            }}
+      {/* ── PART 1: Animated Hero Header ── */}
+      <div className="relative z-10 flex flex-col items-center justify-center px-6 sm:px-12 box-border min-h-[50vh] xl:min-h-[55vh]">
+        
+        {/* Row Container */}
+        <div className="flex flex-row flex-wrap items-center justify-center gap-2 w-full text-center">
+          <span
+            className="flex items-center justify-center text-[#1A2010] font-bold tracking-tight text-[clamp(1.5rem,6vw,3.2rem)] leading-tight sm:leading-snug"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif", letterSpacing: "-0.02em" }}
           >
-            <span
-              style={{
-                color: "#1A2010",
-                fontFamily: "'Playfair Display', Georgia, serif",
-                letterSpacing: "-0.02em",
-                lineHeight: "1.2",
-                minHeight: `${ITEM_H}px`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                textAlign: "center",
-                fontSize: "clamp(1.8rem, 6vw, 3.8rem)",
-                fontWeight: 700,
-              }}
-            >
-              We make your employees
-            </span>
+            We make your employees
+          </span>
 
-            {/* Vertical slider */}
+          {/* Vertical Slider Window — strictly 300px tall (3 slots * 100px) */}
+          <div className="relative overflow-hidden h-[300px] w-full max-w-[480px] lg:max-w-none lg:w-[clamp(320px,45vw,520px)]">
+            
             <div
-              style={{
-                position: "relative",
-                overflow: "hidden",
-                height: WINDOW_H,
-                width: "clamp(260px, 40vw, 480px)",
-              }}
+              className={`absolute top-0 left-0 w-full ${
+                skipTransition
+                  ? "transition-none"
+                  : "transition-transform duration-[550ms] ease-[cubic-bezier(0.76,0,0.17,1)]"
+              }`}
+              style={{ transform: `translateY(-${offset}px)` }}
             >
-              <div
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  width: "100%",
-                  transform: `translateY(-${offset}px)`,
-                  transition: skipTransition ? "none" : "transform 0.55s cubic-bezier(0.76,0,0.17,1)",
-                }}
-              >
-                {doubled.map((w, i) => {
-                  const realIdx    = i % N;
-                  const isActive   = realIdx === activeIndex;
-                  const isPrevNext =
-                    realIdx === (activeIndex - 1 + N) % N ||
-                    realIdx === (activeIndex + 1) % N;
+              {doubled.map((w, i) => {
+                const realIdx = i % N;
+                const isActive = realIdx === activeIndex;
+                const isPrevNext =
+                  realIdx === (activeIndex - 1 + N) % N ||
+                  realIdx === (activeIndex + 1) % N;
 
-                  return (
+                return (
+                  // EXACT 100px flex slot enforcing 100% strict vertical centering of the children height
+                  <div
+                    key={`${w.label}-${i}`}
+                    className="h-[100px] w-full flex items-center justify-center py-2"
+                  >
                     <div
-                      key={`${w.label}-${i}`}
+                      className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-7 h-[76px] sm:h-[84px] rounded-full border-[1.5px] transition-all duration-[400ms] w-fit mx-auto ${
+                        isActive ? "shadow-[0_8px_32px_rgba(45,80,22,0.09)]" : ""
+                      }`}
                       style={{
-                        height: ITEM_H,
-                        marginBottom: GAP,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 10,
-                        paddingLeft: 26,
-                        paddingRight: 26,
-                        borderRadius: 26,
-                        border: isActive ? `1.5px solid ${w.border}` : "1.5px solid transparent",
                         background: isActive ? w.bg : "transparent",
-                        boxShadow: isActive ? "0 8px 32px rgba(45,80,22,0.09)" : "none",
+                        borderColor: isActive ? w.border : "transparent",
                         opacity: isActive ? 1 : isPrevNext ? 0.32 : 0,
-                        transition: "opacity 0.4s, background 0.35s, border-color 0.35s, box-shadow 0.35s",
+                        transform: isActive ? "scale(1)" : "scale(0.96)",
                       }}
                     >
                       <span
+                        className="font-bold text-[clamp(1.2rem,5vw,2.8rem)] tracking-tight whitespace-nowrap"
                         style={{
                           fontFamily: "'Playfair Display', Georgia, serif",
-                          fontWeight: 700,
-                          fontSize: "clamp(1.8rem, 6vw, 3.8rem)",
                           letterSpacing: "-0.02em",
                           color: w.color,
-                          whiteSpace: "nowrap",
                         }}
                       >
                         {w.label}
                       </span>
-                      <span style={{ fontSize: 30 }}>{w.emoji}</span>
+                      <span className="text-[clamp(20px,4vw,28px)] ml-1">{w.emoji}</span>
                     </div>
-                  );
-                })}
-              </div>
-
-              {/* fade masks */}
-              <div style={{ pointerEvents: "none", position: "absolute", left: 0, right: 0, top: 0, height: 44, background: "linear-gradient(to bottom, #FDFAF5 40%, transparent 100%)", zIndex: 2 }} />
-              <div style={{ pointerEvents: "none", position: "absolute", left: 0, right: 0, bottom: 0, height: 44, background: "linear-gradient(to top, #FDFAF5 40%, transparent 100%)", zIndex: 2 }} />
+                  </div>
+                );
+              })}
             </div>
-          </div>
 
-   
-        </div>
-
-        {/* ── PART 2: Sub content — flows right below, same background ── */}
-        <div
-          style={{
-            position: "relative",
-            zIndex: 10,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            textAlign: "center",
-            padding: "40px 20px 100px",
-            boxSizing: "border-box",
-            gap: "28px",
-          }}
-        >
-          <div style={{ maxWidth: "800px", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: "28px" }}>
-            <h2
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontWeight: 700,
-                fontSize: "clamp(1.4rem, 2.8vw, 2.2rem)",
-                color: "#1A2010",
-                letterSpacing: "-0.01em",
-                lineHeight: 1.3,
-                margin: 0,
-              }}
-            >
-              Your Employees Deserve Healthcare That Never Clocks Out
-            </h2>
-
-            <div style={{ width: 48, height: 2, borderRadius: 2, background: "#7BB344" }} />
-
-            <p
-              style={{
-                fontFamily: "'DM Sans', system-ui, sans-serif",
-                fontWeight: 400,
-                fontSize: "clamp(1rem, 1.6vw, 1.15rem)",
-                color: "#4A7C2F",
-                lineHeight: 1.85,
-                margin: 0,
-              }}
-            >
-              TGH Clinic partners with companies to deliver 24/7 medical access, onsite clinical care,
-              health transformation programs, and preventive health camps — so your workforce stays
-              healthy, productive, and present.
-            </p>
-
-            <a
-              href="#contact"
-              style={{
-                display: "inline-block",
-                marginTop: "8px",
-                padding: "16px 48px",
-                borderRadius: "999px",
-                border: "1.5px solid #2D5016",
-                background: "transparent",
-                color: "#2D5016",
-                fontFamily: "'DM Sans', system-ui, sans-serif",
-                fontWeight: 600,
-                fontSize: "1.05rem",
-                letterSpacing: "0.02em",
-                textDecoration: "none",
-                cursor: "pointer",
-                transition: "background 0.25s, color 0.25s",
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = "#2D5016";
-                e.currentTarget.style.color = "#fff";
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "#2D5016";
-              }}
-            >
-              Contact Our Team
-            </a>
+            {/* Gradient Fade Masks */}
+            <div className="pointer-events-none absolute left-0 right-0 top-0 h-10 bg-gradient-to-b from-[#FDFAF5] to-transparent z-[2]" />
+            <div className="pointer-events-none absolute left-0 right-0 bottom-0 h-10 bg-gradient-to-t from-[#FDFAF5] to-transparent z-[2]" />
           </div>
         </div>
-      </section>
+      </div>
 
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-        @keyframes bounce {
-          0%, 100% { transform: translateX(-50%) translateY(0); }
-          50%       { transform: translateX(-50%) translateY(7px); }
-        }
-      `}</style>
-    </>
+      {/* ── PART 2: Sub Content ── */}
+      <div className="relative z-10 flex flex-col items-center text-center px-6 pt-10 pb-[120px]">
+        <div className="w-full max-w-[800px] flex flex-col items-center gap-7">
+          <h2
+            className="font-bold text-[#1A2010] leading-snug m-0 text-[clamp(1.4rem,2.8vw,2.2rem)] tracking-tight"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          >
+            Your Employees Deserve Healthcare That Never Clocks Out
+          </h2>
+
+          <div className="w-12 h-[2.5px] rounded-sm bg-[#7BB344]" />
+
+          <p
+            className="font-normal text-[#4A7C2F] leading-relaxed m-0 text-[clamp(1rem,1.6vw,1.15rem)] max-w-[90%]"
+            style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+          >
+            TGH Clinic partners with companies to deliver 24/7 medical access, onsite clinical care,
+            health transformation programs, and preventive health camps — so your workforce stays
+            healthy, productive, and present.
+          </p>
+
+          <Link
+            href="#contact"
+            className="mt-2 px-10 py-3.5 rounded-full border-[1.5px] border-[#2D5016] text-[#2D5016] bg-transparent font-semibold text-[1.05rem] tracking-wide transition-colors duration-300 hover:bg-[#2D5016] hover:text-white"
+            style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}
+          >
+            Contact Our Team
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
