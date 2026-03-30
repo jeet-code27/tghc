@@ -143,6 +143,7 @@ export default function TGHCHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -154,7 +155,10 @@ export default function TGHCHeader() {
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+      if (
+        headerRef.current && !headerRef.current.contains(e.target as Node) &&
+        navRef.current && !navRef.current.contains(e.target as Node)
+      ) {
         setActiveNav(null);
         setMobileOpen(false);
       }
@@ -370,6 +374,7 @@ export default function TGHCHeader() {
       {/* ── Mobile Menu Overlay ── */}
       <nav
         id="mobile-menu"
+        ref={navRef}
         aria-label="Mobile navigation"
         aria-hidden={!mobileOpen}
         className="fixed inset-0 z-40 lg:hidden overflow-y-auto pt-[86px] pb-10 px-6 flex flex-col"

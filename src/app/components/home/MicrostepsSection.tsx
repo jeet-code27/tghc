@@ -130,6 +130,13 @@ export default function MicrostepsSection() {
   const lastScrollTime = useRef(0);
   const touchStartY = useRef(0);
 
+  // Bypass the intro phase (-1) on mobile screens so at least 1 card is immediately visible
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setActiveIndex(0);
+    }
+  }, []);
+
   useEffect(() => { activeIndexRef.current = activeIndex; }, [activeIndex]);
 
   // ── Intersection observer: lock scroll when section is fully in view ──
