@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Employee Health Benefits & Insurance Platform | Plum</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --plum: #2d0a4e;
+    --plum-mid: #4a1278;
+    --plum-light: #7c3aaf;
+    --red: #e8281e;
+    --red-dark: #c01e14;
+    --off-white: #f5f0eb;
+    --white: #ffffff;
+    --text: #1a0a2e;
+    --text-muted: rgba(26,10,46,0.55);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 12px;
+    --max: 1200px;
+    --pad: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--text); background: var(--white); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  .serif { font-family: var(--serif); }
+  .tag { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; background: rgba(45,10,78,0.1); color: var(--plum); }
+
+  /* ─── TOP BAR ─── */
+  .topbar {
+    background: var(--plum);
+    color: var(--white);
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 10px 20px;
+    font-weight: 500;
+  }
+  .topbar a { color: #d8b4fe; font-weight: 600; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,10,78,0.1);
+    padding: 16px var(--pad);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .nav-logo {
+    font-family: var(--serif); font-size: 1.7rem; color: var(--plum); font-weight: 400; letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text); opacity: 0.75; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta { display: flex; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 22px; border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--text); color: var(--text); }
+  .btn-outline:hover { background: var(--text); color: var(--white); }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-red:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn svg { width: 14px; height: 14px; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 90vh;
+    background: linear-gradient(135deg, #1a0030 0%, #2d0a4e 40%, #5b1090 70%, #9b3dd8 100%);
+    display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;
+    padding: clamp(3rem,8vw,7rem) var(--pad);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(200,130,255,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,40,30,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  /* Floating decorative circles */
+  .hero-deco { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.3; pointer-events: none; }
+  .hero-deco-1 { width: 400px; height: 400px; background: #a855f7; top: -100px; right: -100px; }
+  .hero-deco-2 { width: 250px; height: 250px; background: var(--red); bottom: 60px; right: 200px; opacity: 0.15; }
+
+  .hero-inner { position: relative; max-width: 700px; }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 4.5rem);
+    color: var(--white); line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: #d8b4fe; }
+  .hero-sub { font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(255,255,255,0.75); max-width: 440px; line-height: 1.6; margin-bottom: 36px; }
+  .hero-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-form input[type="email"] {
+    flex: 1; min-width: 240px; padding: 14px 18px;
+    border-radius: var(--radius); border: none; font-size: 0.95rem;
+    font-family: var(--sans); outline: none;
+  }
+  .hero-form .btn-red { padding: 14px 24px; font-size: 0.95rem; }
+
+  /* Stats ribbon */
+  .stats-ribbon {
+    background: var(--off-white); padding: clamp(2.5rem,5vw,4.5rem) var(--pad);
+    border-bottom: 1px solid rgba(45,10,78,0.08);
+  }
+  .stats-ribbon-inner { max-width: var(--max); margin: 0 auto; }
+  .stats-title { text-align: center; margin-bottom: 3rem; }
+  .stats-title h2 { font-family: var(--serif); font-size: clamp(1.8rem,4vw,2.8rem); color: var(--plum); margin-bottom: 12px; }
+  .stats-title p { color: var(--text-muted); font-size: 1.05rem; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; text-align: center; }
+  .stat-card { padding: 1.5rem 1rem; }
+  .stat-num { font-family: var(--serif); font-size: clamp(2rem,4vw,3rem); color: var(--plum); font-weight: 400; line-height: 1; }
+  .stat-label { font-size: 0.875rem; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+  .awards-row { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2.5rem; }
+  .award-badge {
+    display: flex; align-items: center; gap: 10px; padding: 12px 20px;
+    background: var(--white); border-radius: 100px; border: 1px solid rgba(45,10,78,0.12);
+    font-size: 0.82rem; font-weight: 600; color: var(--plum);
+  }
+  .award-badge-icon { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--plum-light), var(--plum)); display:flex; align-items:center; justify-content:center; color:white; font-size:12px; }
+
+  /* Logo marquee */
+  .logos-section { padding: 2rem var(--pad); overflow: hidden; background: var(--white); border-bottom: 1px solid rgba(45,10,78,0.06); }
+  .logos-track { display: flex; gap: 3rem; align-items: center; animation: marquee 22s linear infinite; width: max-content; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .logo-pill { padding: 6px 20px; border-radius: 100px; border: 1px solid rgba(45,10,78,0.12); font-size: 0.82rem; font-weight: 700; color: var(--plum-light); letter-spacing: 0.04em; white-space: nowrap; }
+
+  /* ─── HEALTHCARE SECTION ─── */
+  .section { padding: clamp(4rem,8vw,7rem) var(--pad); }
+  .section-plum { background: linear-gradient(160deg, #1a0030 0%, #2d0a4e 100%); color: var(--white); }
+  .section-off { background: var(--off-white); }
+
+  .section-header { max-width: 700px; margin: 0 auto 4rem; text-align: center; }
+  .section-header h2 { font-family: var(--serif); font-size: clamp(1.8rem,4vw,2.8rem); line-height: 1.15; margin-bottom: 16px; }
+  .section-header p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; }
+  .section-plum .section-header p { color: rgba(255,255,255,0.65); }
+
+  .cards-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: var(--max); margin: 0 auto; }
+  .benefit-card {
+    background: var(--white); border-radius: 20px; padding: 2.5rem;
+    border: 1px solid rgba(45,10,78,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(45,10,78,0.12); }
+  .benefit-card-icon {
+    width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  }
+  .icon-purple { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+  .icon-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+  .benefit-card h3 { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 10px; color: var(--plum); }
+  .benefit-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .benefit-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-block; padding: 5px 14px; border-radius: 100px; border: 1px solid rgba(45,10,78,0.2); font-size: 0.78rem; font-weight: 600; color: var(--plum); transition: all 0.2s; cursor: pointer; }
+  .chip:hover { background: var(--plum); color: white; }
+
+  /* Mock UI card */
+  .mock-ui {
+    background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
+    border-radius: 20px; height: 220px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(124,58,175,0.15); position: relative; overflow: hidden;
+  }
+  .mock-ui::after {
+    content: attr(data-label);
+    font-size: 0.75rem; font-weight: 600; color: var(--plum-light); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .mock-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--plum-light), var(--red)); border-radius: 0 0 20px 20px; }
+
+  /* ─── TECH TABS ─── */
+  .tech-section { background: var(--white); }
+  .tabs-wrap { max-width: var(--max); margin: 0 auto; }
+  .tab-nav { display: flex; gap: 4px; background: var(--off-white); border-radius: 12px; padding: 4px; margin-bottom: 2.5rem; max-width: 420px; }
+  .tab-btn { flex: 1; padding: 10px 16px; border-radius: 9px; border: none; background: transparent; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+  .tab-btn.active { background: var(--white); color: var(--plum); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: 280px 1fr; gap: 2.5rem; align-items: start; }
+  .tab-features { display: flex; flex-direction: column; gap: 4px; }
+  .tab-feat {
+    padding: 1.2rem 1.5rem; border-radius: 12px; cursor: pointer;
+    border: 1.5px solid transparent; transition: all 0.2s;
+  }
+  .tab-feat.active { border-color: rgba(45,10,78,0.2); background: var(--off-white); }
+  .tab-feat h4 { font-family: var(--serif); font-size: 1rem; color: var(--plum); margin-bottom: 4px; }
+  .tab-feat p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+  .tab-screen {
+    border-radius: 20px; background: linear-gradient(135deg, #1a0030, #4a1278);
+    min-height: 340px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+  .screen-ui {
+    width: 80%; background: rgba(255,255,255,0.08); border-radius: 12px; padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .screen-ui-row { height: 10px; background: rgba(255,255,255,0.15); border-radius: 100px; margin-bottom: 10px; }
+  .screen-ui-row.w70 { width: 70%; }
+  .screen-ui-row.w50 { width: 50%; }
+  .screen-ui-row.w85 { width: 85%; }
+  .screen-glow { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: rgba(168,85,247,0.25); filter: blur(60px); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+  /* ─── STEPS ─── */
+  .steps-section { background: var(--off-white); }
+  .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: var(--max); margin: 0 auto; }
+  .steps-left h2 { font-family: var(--serif); font-size: clamp(1.8rem,4vw,2.8rem); color: var(--plum); line-height: 1.15; margin-bottom: 16px; }
+  .steps-left p { color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem; }
+  .steps-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .steps-right { display: flex; flex-direction: column; gap: 1.5px; }
+  .step-item { padding: 1.8rem 2rem; border-radius: 16px; background: var(--white); border: 1px solid rgba(45,10,78,0.07); display: flex; gap: 1.2rem; align-items: flex-start; transition: transform 0.2s; }
+  .step-item:hover { transform: translateX(4px); }
+  .step-num { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; flex-shrink: 0; margin-top: 2px; }
+  .step-num-1 { background: #fef3c7; color: #92400e; }
+  .step-num-2 { background: #dbeafe; color: #1e40af; }
+  .step-num-3 { background: #d1fae5; color: #065f46; }
+  .step-item h4 { font-family: var(--serif); font-size: 1.1rem; color: var(--plum); margin-bottom: 4px; }
+  .step-item p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── SOLUTIONS ─── */
+  .solutions-section { background: var(--white); }
+  .solutions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: var(--max); margin: 0 auto; }
+  .solution-card {
+    border: 1.5px solid rgba(45,10,78,0.1); border-radius: 20px; padding: 2rem 2rem 1.5rem;
+    transition: all 0.25s; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .solution-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 20px 20px 0 0; }
+  .solution-card.ent::before { background: linear-gradient(90deg, var(--plum), var(--plum-light)); }
+  .solution-card.startup::before { background: linear-gradient(90deg, #7c3aed, #c026d3); }
+  .solution-card.smb::before { background: linear-gradient(90deg, #0891b2, #0284c7); }
+  .solution-card:hover { border-color: rgba(45,10,78,0.3); box-shadow: 0 12px 40px rgba(45,10,78,0.1); transform: translateY(-4px); }
+  .solution-card h3 { font-family: var(--serif); font-size: 1.4rem; color: var(--plum); margin-bottom: 12px; }
+  .solution-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .know-more { font-size: 0.82rem; font-weight: 700; color: var(--plum); display: inline-flex; align-items: center; gap: 6px; }
+  .know-more svg { transition: transform 0.2s; }
+  .solution-card:hover .know-more svg { transform: translate(3px, -3px); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testi-section { background: linear-gradient(135deg, #0f0020 0%, #2d0a4e 100%); padding: clamp(4rem,8vw,7rem) var(--pad); }
+  .testi-title { font-family: var(--serif); font-size: clamp(1.8rem,4vw,2.8rem); color: var(--white); text-align: center; margin-bottom: 3rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: var(--max); margin: 0 auto; }
+  .testi-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 2rem; transition: background 0.2s;
+  }
+  .testi-card:hover { background: rgba(255,255,255,0.1); }
+  .testi-quote { font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--plum-light), var(--red)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+  .testi-name { font-weight: 700; color: var(--white); font-size: 0.9rem; }
+  .testi-role { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .testi-company { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #d8b4fe; margin-top: 6px; }
+
+  /* ─── LETTER SECTION ─── */
+  .letter-section { background: var(--off-white); padding: clamp(4rem,8vw,7rem) var(--pad); }
+  .letter-inner { max-width: 680px; margin: 0 auto; }
+  .letter-inner h2 { font-family: var(--serif); font-size: clamp(2rem,5vw,3.2rem); color: var(--plum); margin-bottom: 2rem; line-height: 1.1; }
+  .letter-highlight { color: var(--plum); font-family: var(--serif); font-size: 1.2rem; font-style: italic; margin-bottom: 1.5rem; padding-left: 1.2rem; border-left: 3px solid var(--red); }
+  .letter-para { font-size: 0.975rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 1.2rem; }
+  .letter-sig { margin-top: 2rem; font-family: var(--serif); font-size: 1.3rem; color: var(--plum); }
+  .letter-names { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--plum-light); margin-top: 4px; }
+
+  /* ─── RESOURCES ─── */
+  .resources-section { background: var(--white); padding: clamp(4rem,8vw,7rem) var(--pad); }
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; max-width: var(--max); margin: 0 auto; }
+  .resource-card { border-radius: 16px; overflow: hidden; border: 1px solid rgba(45,10,78,0.08); transition: transform 0.25s, box-shadow 0.25s; cursor: pointer; }
+  .resource-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(45,10,78,0.12); }
+  .resource-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .rt-1 { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+  .rt-2 { background: linear-gradient(135deg, #1e3a5f, #2563eb); }
+  .rt-3 { background: linear-gradient(135deg, #064e3b, #059669); }
+  .rt-4 { background: linear-gradient(135deg, #7c2d12, #c2410c); }
+  .resource-body { padding: 1.2rem 1.4rem; }
+  .resource-body h4 { font-weight: 600; font-size: 0.9rem; color: var(--text); line-height: 1.4; }
+  .resource-arrow { float: right; width: 32px; height: 32px; border-radius: 50%; background: var(--plum); display: flex; align-items: center; justify-content: center; margin-left: 8px; }
+
+  /* ─── FOOTER CTA ─── */
+  .footer-cta {
+    background: linear-gradient(135deg, #0f0020 0%, #2d0a4e 60%, #5b1090 100%);
+    padding: clamp(4rem,8vw,7rem) var(--pad); text-align: center; position: relative; overflow: hidden;
+  }
+  .footer-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(200,130,255,0.15), transparent 60%); }
+  .footer-cta h2 { font-family: var(--serif); font-size: clamp(2rem,5vw,3.8rem); color: var(--white); line-height: 1.1; margin-bottom: 2rem; position: relative; }
+  .footer-cta h2 em { color: #d8b4fe; }
+  .footer-cta .btn-red { padding: 16px 40px; font-size: 1rem; position: relative; border-radius: 100px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0a001a; color: rgba(255,255,255,0.6); padding: clamp(3rem,6vw,5rem) var(--pad) 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 2.5rem; max-width: var(--max); margin: 0 auto; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-brand h3 { font-family: var(--serif); color: var(--white); font-size: 1.8rem; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.82rem; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 { color: rgba(255,255,255,0.4); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-col a { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom { max-width: var(--max); margin: 1.5rem auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.75rem; }
+  .footer-legal { max-width: 600px; line-height: 1.6; }
+  .social-links { display: flex; gap: 12px; }
+  .social-links a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; transition: border-color 0.2s; }
+  .social-links a:hover { border-color: rgba(255,255,255,0.4); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .tab-content.active { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .hero-form { flex-direction: column; }
+    .hero-form input[type="email"], .hero-form .btn-red { width: 100%; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-inner > * { animation: fadeUp 0.6s ease both; }
+  .hero-inner .tag { animation-delay: 0.1s; }
+  .hero-inner h1 { animation-delay: 0.2s; }
+  .hero-inner .hero-sub { animation-delay: 0.3s; }
+  .hero-inner .hero-form { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  🎉 We just raised our Series B to bring the world's best claims experience to millions of Indians. <a href="#">Read more →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">plum</div>
+  <ul class="nav-links">
+    <li><a href="#">Product</a></li>
+    <li><a href="#">Experience</a></li>
+    <li><a href="#">Solutions</a></li>
+    <li><a href="#">Explore</a></li>
+    <li><a href="#">Company</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-outline">Log In</a>
+    <a href="#" class="btn btn-red">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-inner">
+    <span class="tag" style="background:rgba(255,255,255,0.12);color:#d8b4fe;margin-bottom:1.2rem;display:inline-block;">Employee Benefits Platform</span>
+    <h1>Employee benefits your team <em>deserves</em></h1>
+    <p class="hero-sub">Comprehensive insurance and care, built for growing companies.</p>
+    <form class="hero-form" onsubmit="return false;">
+      <input type="email" placeholder="Your work email"/>
+      <button class="btn btn-red">Get a Quote &nbsp;→</button>
+    </form>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-ribbon">
+  <div class="stats-ribbon-inner">
+    <div class="stats-title">
+      <h2>We're setting the standard</h2>
+      <p>We've sustained high standards. We've set new benchmarks. We're here to stay.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">100,000+</div>
+        <div class="stat-label">Claims Processed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">600,000+</div>
+        <div class="stat-label">Lives Insured</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6,000+</div>
+        <div class="stat-label">Companies Covered</div>
+      </div>
+    </div>
+    <div class="awards-row">
+      <div class="award-badge"><div class="award-badge-icon">🏆</div>Insurtech of the Year 2023–2024</div>
+      <div class="award-badge"><div class="award-badge-icon">📊</div>Forbes Asia 100</div>
+      <div class="award-badge"><div class="award-badge-icon">🔗</div>LinkedIn Top Startups</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO MARQUEE -->
+<div class="logos-section">
+  <div class="logos-track">
+    <span class="logo-pill">Zomato</span>
+    <span class="logo-pill">Swiggy</span>
+    <span class="logo-pill">Urban Company</span>
+    <span class="logo-pill">CRED</span>
+    <span class="logo-pill">Tata</span>
+    <span class="logo-pill">Tinder</span>
+    <span class="logo-pill">Atlassian</span>
+    <span class="logo-pill">HubSpot</span>
+    <span class="logo-pill">Notion</span>
+    <span class="logo-pill">WeWork</span>
+    <span class="logo-pill">Remote</span>
+    <span class="logo-pill">Twilio</span>
+    <!-- duplicate for infinite loop -->
+    <span class="logo-pill">Zomato</span>
+    <span class="logo-pill">Swiggy</span>
+    <span class="logo-pill">Urban Company</span>
+    <span class="logo-pill">CRED</span>
+    <span class="logo-pill">Tata</span>
+    <span class="logo-pill">Tinder</span>
+    <span class="logo-pill">Atlassian</span>
+    <span class="logo-pill">HubSpot</span>
+    <span class="logo-pill">Notion</span>
+    <span class="logo-pill">WeWork</span>
+    <span class="logo-pill">Remote</span>
+    <span class="logo-pill">Twilio</span>
+  </div>
+</div>
+
+<!-- HEALTHCARE SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Full spectrum healthcare for the full spectrum of your talent's needs</h2>
+      <p>Our employee benefits suite covers preventive, primary, and crisis care. With Plum, you'll never need another healthcare partner.</p>
+    </div>
+    <div class="cards-2col">
+      <div>
+        <div class="mock-ui" data-label="Insurance Coverage Dashboard" style="margin-bottom:1.5rem;">
+          <div class="mock-bar"></div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-card-icon icon-purple">🛡️</div>
+          <h3>Complete protection</h3>
+          <p>Our insurance plans ensure everyone is included — parents, spouses, children, LGBTQ+ partners, and in-laws. With a best-in-class claims experience, including a 24/7 helpline, paperless processes, and personal doctor assistance.</p>
+          <div class="benefit-links">
+            <span class="chip">Group Health Insurance</span>
+            <span class="chip">Group Personal Accident</span>
+            <span class="chip">Group Term Life</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mock-ui" data-label="Telehealth Consultation" style="margin-bottom:1.5rem; background: linear-gradient(135deg, #d1fae5, #a7f3d0);">
+          <div class="mock-bar" style="background: linear-gradient(90deg, #059669, #10b981);"></div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-card-icon icon-green">💚</div>
+          <h3>Holistic healthcare</h3>
+          <p>True care goes beyond insurance. From preventive care to crisis support — telehealth services, health checkups, wellness programs, and exclusive lifestyle perks empower your team to live healthier, happier lives.</p>
+          <div class="benefit-links">
+            <span class="chip">Care Programs</span>
+            <span class="chip">Telehealth</span>
+            <span class="chip">Health Checkups</span>
+            <span class="chip">Mental Health</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH TABS -->
+<section class="section section-off tech-section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header">
+      <h2>Tech that turns benefits into breakthroughs</h2>
+    </div>
+    <div class="tabs-wrap">
+      <div class="tab-nav">
+        <button class="tab-btn" onclick="switchTab('hr', this)">Made for HR</button>
+        <button class="tab-btn active" onclick="switchTab('emp', this)">Designed for Talent</button>
+      </div>
+
+      <div id="tab-hr" class="tab-content">
+        <div class="tab-features">
+          <div class="tab-feat active">
+            <h4>Benefits management</h4>
+            <p>Seamless endorsements of your team and their loved ones.</p>
+          </div>
+          <div class="tab-feat">
+            <h4>Claims analytics</h4>
+            <p>Real-time claims tracking and analytics.</p>
+          </div>
+          <div class="tab-feat">
+            <h4>Finance friendly</h4>
+            <p>Budgeting and tracking features that make your CFO smile.</p>
+          </div>
+        </div>
+        <div class="tab-screen">
+          <div class="screen-glow"></div>
+          <div class="screen-ui">
+            <div class="screen-ui-row w85"></div>
+            <div class="screen-ui-row w70"></div>
+            <div class="screen-ui-row w50"></div>
+            <div style="height:2rem;"></div>
+            <div class="screen-ui-row w85"></div>
+            <div class="screen-ui-row w70"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-emp" class="tab-content active">
+        <div class="tab-features">
+          <div class="tab-feat active">
+            <h4>Benefits</h4>
+            <p>Get instant access to all benefits — simple, smart, sorted.</p>
+          </div>
+          <div class="tab-feat">
+            <h4>Tele-consultation</h4>
+            <p>Video consultations with India's leading doctors — empathetic and trusted.</p>
+          </div>
+          <div class="tab-feat">
+            <h4>Perks</h4>
+            <p>Exclusive wellness perks from India's most loved health brands.</p>
+          </div>
+        </div>
+        <div class="tab-screen">
+          <div class="screen-glow"></div>
+          <div class="screen-ui">
+            <div class="screen-ui-row w85"></div>
+            <div class="screen-ui-row w70"></div>
+            <div class="screen-ui-row w50"></div>
+            <div style="height:2rem;"></div>
+            <div class="screen-ui-row w85"></div>
+            <div class="screen-ui-row w70"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section steps-section">
+  <div class="container">
+    <div class="steps-grid">
+      <div class="steps-left">
+        <h2>We've reimagined insurance and healthcare partnerships.</h2>
+        <p>No misselling. No pressure. No jargon. Just genuine expertise and care to help you create the perfect benefits program for your people.</p>
+        <div class="steps-btns">
+          <a href="#" class="btn btn-red">Talk To Sales &nbsp;↗</a>
+          <a href="#" class="btn btn-outline">View Admin Journey &nbsp;↗</a>
+        </div>
+      </div>
+      <div class="steps-right">
+        <div class="step-item">
+          <span class="step-num step-num-1">Step 1</span>
+          <div>
+            <h4>Benchmarking</h4>
+            <p>Our dedicated consultant benchmarks your current policy against industry leaders, spotting opportunities for improvement.</p>
+          </div>
+        </div>
+        <div class="step-item" style="margin-top:1rem;">
+          <span class="step-num step-num-2">Step 2</span>
+          <div>
+            <h4>Customized plan</h4>
+            <p>We craft a comprehensive plan that fits your vision and budget perfectly.</p>
+          </div>
+        </div>
+        <div class="step-item" style="margin-top:1rem;">
+          <span class="step-num step-num-3">Step 3</span>
+          <div>
+            <h4>Smooth onboarding</h4>
+            <p>Expert-led sessions ensure your team actually understands and values their benefits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="section solutions-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Supporting corporate India's growth</h2>
+      <p>Trusted by 6000+ Indian businesses, from seed to IPO.</p>
+    </div>
+    <div class="solutions-grid">
+      <div class="solution-card ent">
+        <h3>Enterprise</h3>
+        <p>Scalable and secure tech coupled with world-class service to ensure large teams are well taken care of.</p>
+        <a href="#" class="know-more">Know More <svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H1M10 1V10" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+      <div class="solution-card startup">
+        <h3>Tech Startups</h3>
+        <p>High-performance tech with seamless integrations, an amazing employee app, and industry-leading NPS.</p>
+        <a href="#" class="know-more">Know More <svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H1M10 1V10" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+      <div class="solution-card smb">
+        <h3>Small & Medium Businesses</h3>
+        <p>Customizable plans backed by expert consultations, hassle-free onboarding and incredible claims experience.</p>
+        <a href="#" class="know-more">Know More <svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H1M10 1V10" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <h2 class="testi-title">What our customers say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-quote">"The difference is dramatic. We've seen reimbursement claims stuck for over six months — now with Plum, everything is settled within a week. With cashless, discharge is sometimes possible within 20 minutes. It's unheard of."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PS</div>
+        <div>
+          <div class="testi-name">Priti Shetty</div>
+          <div class="testi-role">Chief People & Culture Officer, WeWork India</div>
+          <div class="testi-company">WeWork India</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Thanks to Plum's consultative process, I know what other companies are doing, what benefits make sense to my team, and what I need to do to stand out in a competitive market."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MG</div>
+        <div>
+          <div class="testi-name">Monica Gunalan</div>
+          <div class="testi-role">Head of People (APAC), Postman</div>
+          <div class="testi-company">Postman</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"We at Meesho place significant importance on the holistic wellbeing of our employees. The collaboration with Plum in introducing robust plans accentuates our employee centricity."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AK</div>
+        <div>
+          <div class="testi-name">Ashish Kumar Singh</div>
+          <div class="testi-role">CHRO, Meesho</div>
+          <div class="testi-company">Meesho</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS LETTER -->
+<section class="letter-section">
+  <div class="letter-inner">
+    <h2>A letter from the founders</h2>
+    <p class="letter-highlight">Care is our universal language</p>
+    <p class="letter-para">Every company says they care. We set out to prove it. When we started Plum, we saw an insurance world full of complexity, confusion, and cold processes. We believed there had to be a better way — one built on genuine human connection and understanding.</p>
+    <p class="letter-para">Care, to us, isn't just another corporate value. It's the heartbeat of everything we do: the late-night calls our team takes to help someone in need, the technology we build to make healthcare feel human, every policy we design to protect not just employees, but their loved ones.</p>
+    <p class="letter-para">We've learned that true care is a practice. One that grows stronger every day. Through serving 6000+ companies, we've discovered that care means: Listening before speaking. Solving, not selling. Being there, especially when it's hard.</p>
+    <p class="letter-para">Here's to building a world where care isn't just spoken — it is felt.</p>
+    <p class="letter-para">Warmly,</p>
+    <p class="letter-sig">Abhishek Poddar &nbsp;&amp;&nbsp; Saurabh Arora</p>
+    <p class="letter-names">Co-founders, Plum</p>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Future-forward workplace wellbeing</h2>
+      <p>Through comprehensive research, industry collaboration, and data-driven insights, we're helping shape how modern companies care for their people.</p>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-card">
+        <div class="resource-thumb rt-1">📋</div>
+        <div class="resource-body">
+          <span style="float:right;" class="resource-arrow"><svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H1M10 1V10" stroke="white" stroke-width="1.5"/></svg></span>
+          <h4>Employee Health Report 2025</h4>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-thumb rt-2">📊</div>
+        <div class="resource-body">
+          <span style="float:right;" class="resource-arrow"><svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H1M10 1V10" stroke="white" stroke-width="1.5"/></svg></span>
+          <h4>The State of Employee Benefits 2024</h4>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-thumb rt-3">📖</div>
+        <div class="resource-body">
+          <span style="float:right;" class="resource-arrow"><svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H1M10 1V10" stroke="white" stroke-width="1.5"/></svg></span>
+          <h4>Guide to Group Health Insurance</h4>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-thumb rt-4">🌐</div>
+        <div class="resource-body">
+          <span style="float:right;" class="resource-arrow"><svg width="14" height="14" viewBox="0 0 11 11" fill="none"><path d="M1 10L10 1M10 1H1M10 1V10" stroke="white" stroke-width="1.5"/></svg></span>
+          <h4>Benefits Beyond Borders</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>The new standard <em>of</em> health benefits<br/>is waiting <em>for</em> your team</h2>
+  <a href="#" class="btn btn-red">Start Now &nbsp;→</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>plum</h3>
+      <p>Primeco Union City, Block B, 6th Floor, ITPL Main Rd, Bengaluru, Karnataka 560067</p>
+      <div class="social-links" style="margin-top:1rem;">
+        <a href="#" aria-label="Twitter">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="rgba(255,255,255,0.6)"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="rgba(255,255,255,0.6)"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="rgba(255,255,255,0.6)"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#">Group Health Insurance</a>
+      <a href="#">Group Term Life</a>
+      <a href="#">Group Personal Accident</a>
+      <a href="#">Personal Health Insurance</a>
+    </div>
+    <div class="footer-col">
+      <h4>Healthcare</h4>
+      <a href="#">Care Program</a>
+      <a href="#">Telehealth</a>
+      <a href="#">Health Checkups</a>
+      <a href="#">Mental Health</a>
+    </div>
+    <div class="footer-col">
+      <h4>Solutions</h4>
+      <a href="#">For Startups</a>
+      <a href="#">For SMBs</a>
+      <a href="#">For Enterprise</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+      <a href="#">Case Studies</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-legal">ISO/IEC 27001:2013, SOC 2 Type 2, and GDPR certified. Insurance products are offered and serviced by Plum Benefits Insurance Brokers Pvt Ltd | IRDAI Registration Code: IRDA/DB1001/2022 | CIN U66000KA2022PTC160458</p>
+    <div style="display:flex;gap:16px;font-size:0.75rem;">
+      <a href="#" style="color:rgba(255,255,255,0.5);">Disclaimer</a>
+      <a href="#" style="color:rgba(255,255,255,0.5);">Privacy Policy</a>
+      <a href="#" style="color:rgba(255,255,255,0.5);">Grievance Redressal</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Subtle scroll fade-in for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.benefit-card, .solution-card, .testi-card, .step-item, .resource-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

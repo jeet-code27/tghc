@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TGHC | Metabolic & Mind Health For Enterprises</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --plum: #0a1f0a;       
+    --plum-mid: #163616;   
+    --plum-light: #2c632c; 
+    --red: #4caf50;        
+    --red-dark: #388e3c;   
+    --off-white: #f6faf3;  
+    --white: #ffffff;
+    --text: #0a1f0a;
+    --text-muted: rgba(10,31,10,0.65);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 12px;
+    --max: 1200px;
+    --pad: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--text); background: var(--white); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; border-radius: var(--radius); }
+
+  /* Utilities */
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; background: rgba(76, 175, 80, 0.15); color: var(--red-dark); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 26px; border-radius: 100px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; border: none; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--plum-light); color: var(--plum-light); }
+  .btn-outline:hover { background: var(--plum-light); color: var(--white); }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 16px rgba(76,175,80,0.3); }
+
+  /* Top Bar & Nav */
+  .topbar { background: var(--plum); color: var(--white); text-align: center; font-size: 0.85rem; padding: 10px 20px; font-weight: 500; }
+  .topbar a { color: #a5d6a7; font-weight: 600; text-decoration: underline; }
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(246,250,243,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(44,99,44,0.1); padding: 16px var(--pad); display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--serif); font-size: 1.8rem; color: var(--plum); font-weight: 700; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-weight: 500; opacity: 0.8; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--plum-light); }
+  .nav-cta { display: flex; gap: 10px; }
+
+  /* Hero Section */
+  .hero {
+    min-height: 90vh; background: linear-gradient(135deg, #050e05 0%, #0a1f0a 40%, #163616 70%, #2c632c 100%);
+    display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; padding: clamp(3rem,8vw,7rem) var(--pad);
+  }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 30%, rgba(76,175,80,0.2) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(129,199,132,0.15) 0%, transparent 50%); pointer-events: none; }
+  .hero-deco { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.3; pointer-events: none; }
+  .hero-deco-1 { width: 450px; height: 450px; background: #4caf50; top: -100px; right: -100px; }
+  .hero-deco-2 { width: 300px; height: 300px; background: #81c784; bottom: 60px; right: 200px; opacity: 0.2; }
+  .hero-inner { position: relative; max-width: 850px; z-index: 10; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(2.8rem, 6.5vw, 4.8rem); color: var(--white); line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; color: #81c784; font-weight: 400; }
+  .hero-sub { font-size: clamp(1.1rem, 2vw, 1.35rem); color: rgba(255,255,255,0.85); max-width: 650px; line-height: 1.6; margin-bottom: 36px; }
+  .hero-image-row { display: flex; gap: -10px; margin-bottom: 36px; }
+  .hero-image-row img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--plum-mid); object-fit: cover; margin-left: -16px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .hero-image-row img:first-child { margin-left: 0; }
+  .hero-form { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-form input[type="email"] { flex: 1; min-width: 280px; padding: 16px 20px; border-radius: 100px; border: none; font-size: 1.05rem; outline: none; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+  /* Stats Ribbon */
+  .stats-ribbon { background: var(--off-white); padding: clamp(4rem,6vw,6rem) var(--pad); border-bottom: 1px solid rgba(44,99,44,0.06); }
+  .stat-header { text-align: center; margin-bottom: 4rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .stat-header h2 { font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3rem); color: var(--plum); line-height: 1.2; margin-bottom: 16px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; text-align: center; max-width: var(--max); margin: 0 auto; }
+  .stat-card { padding: 1.5rem 1rem; border-right: 1px solid rgba(44,99,44,0.1); }
+  .stat-card:last-child { border-right: none; }
+  .stat-num { font-family: var(--serif); font-size: clamp(2.4rem,4vw,3.5rem); color: var(--plum-light); font-weight: 600; line-height: 1; margin-bottom: 12px; }
+  .stat-label { font-size: 1rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
+
+  /* Employers Marquee */
+  .logos-section { padding: 2.5rem var(--pad); overflow: hidden; background: var(--white); border-bottom: 1px solid rgba(44,99,44,0.05); }
+  .logos-header { text-align: center; font-size: 1rem; font-weight: 600; color: var(--plum-light); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .logos-track { display: flex; gap: 4rem; align-items: center; animation: marquee 25s linear infinite; width: max-content; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .logo-pill { padding: 8px 24px; border-radius: 100px; border: 1.5px solid rgba(44,99,44,0.12); font-size: 1.1rem; font-weight: 700; color: var(--plum-mid); background: var(--off-white); }
+
+  /* Sections */
+  .section { padding: clamp(5rem,8vw,8rem) var(--pad); }
+  .section-off { background: var(--off-white); }
+  .section-header { max-width: 800px; margin: 0 auto 4rem; text-align: center; }
+  .section-header h2 { font-family: var(--serif); font-size: clamp(2rem,4vw,3.2rem); margin-bottom: 16px; color: var(--plum); line-height: 1.15; }
+  .section-header p { font-size: 1.15rem; color: var(--text-muted); line-height: 1.8; }
+
+  /* Cards Grid (Conditions) */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; max-width: var(--max); margin: 0 auto; }
+  .benefit-card { background: var(--white); border-radius: 24px; padding: 2.5rem; border: 1px solid rgba(44,99,44,0.08); transition: all 0.3s ease; display: flex; flex-direction: column; }
+  .benefit-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(44,99,44,0.08); border-color: rgba(44,99,44,0.2); }
+  .card-img-wrap { width: 100%; height: 220px; border-radius: 16px; margin-bottom: 2rem; overflow: hidden; }
+  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .benefit-card:hover .card-img-wrap img { transform: scale(1.08); }
+  .benefit-card h3 { font-family: var(--serif); font-size: 1.6rem; margin-bottom: 12px; color: var(--plum); }
+  .benefit-card p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; flex: 1; }
+  .benefit-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-block; padding: 6px 16px; border-radius: 100px; border: 1px solid rgba(76,175,80,0.3); font-size: 0.85rem; font-weight: 600; color: var(--plum-light); background: rgba(76,175,80,0.05); }
+
+  /* Interactive Tech Tabs (Microsteps) */
+  .tech-section { background: var(--white); }
+  .tabs-wrap { max-width: var(--max); margin: 0 auto; }
+  .tab-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 4rem; justify-content: center; background: var(--off-white); padding: 8px; border-radius: 100px; width: max-content; margin-left: auto; margin-right: auto; }
+  .tab-btn { padding: 12px 28px; border-radius: 100px; border: none; background: transparent; font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.3s; }
+  .tab-btn.active { background: var(--white); color: var(--plum); box-shadow: 0 4px 16px rgba(44,99,44,0.1); }
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center; animation: fadeIn 0.6s ease; }
+  .tab-text h3 { font-family: var(--serif); font-size: 2.8rem; color: var(--plum); margin-bottom: 1.2rem; line-height: 1.1; }
+  .tab-text p { font-size: 1.15rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 2.5rem; }
+  .tab-screen { border-radius: 24px; height: 450px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; box-shadow: 0 20px 60px rgba(44,99,44,0.12); }
+  .tab-screen img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Approach Grid */
+  .steps-section { background: var(--off-white); }
+  .steps-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; max-width: var(--max); margin: 0 auto; }
+  .steps-left h2 { font-family: var(--serif); font-size: clamp(2.4rem,5vw,3.6rem); color: var(--plum); line-height: 1.15; margin-bottom: 24px; }
+  .steps-left p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; font-size: 1.15rem; }
+  .steps-right { display: flex; flex-direction: column; gap: 20px; }
+  .step-item { padding: 2.5rem; border-radius: 24px; background: var(--white); border: 1px solid rgba(44,99,44,0.06); transition: transform 0.3s; box-shadow: 0 10px 30px rgba(44,99,44,0.03); }
+  .step-item:hover { transform: translateX(10px); border-color: rgba(44,99,44,0.2); }
+  .step-item h4 { font-family: var(--serif); font-size: 1.4rem; color: var(--plum); margin-bottom: 12px; }
+  .step-item p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* Medical Advisory Board */
+  .advisors-section { background: var(--white); }
+  .advisors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; max-width: var(--max); margin: 0 auto; text-align: center; }
+  .advisor-card { padding: 2rem; }
+  .advisor-img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 4px solid var(--off-white); box-shadow: 0 8px 24px rgba(44,99,44,0.1); transition: transform 0.3s; }
+  .advisor-card:hover .advisor-img { transform: scale(1.05); }
+  .advisor-card h3 { font-family: var(--serif); font-size: 1.4rem; color: var(--plum); margin-bottom: 6px; }
+  .advisor-card p { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Testimonials */
+  .testi-section { background: linear-gradient(135deg, #050e05 0%, #163616 100%); padding: clamp(5rem,8vw,8rem) var(--pad); }
+  .testi-title { font-family: var(--serif); font-size: clamp(2.4rem,5vw,3.6rem); color: var(--white); text-align: center; margin-bottom: 4rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem; max-width: var(--max); margin: 0 auto; }
+  .testi-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 3rem; transition: all 0.3s; position: relative; }
+  .testi-card::before { content: '"'; position: absolute; top: 1rem; left: 1.5rem; font-size: 6rem; color: rgba(255,255,255,0.05); font-family: var(--serif); line-height: 1; }
+  .testi-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+  .testi-quote { font-size: 1.1rem; color: rgba(255,255,255,0.9); line-height: 1.8; margin-bottom: 2.5rem; font-style: italic; position: relative; z-index: 2; }
+  .testi-author { display: flex; align-items: center; gap: 16px; }
+  .testi-avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,255,255,0.2); }
+  .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .testi-name { font-weight: 700; color: var(--white); font-size: 1.05rem; margin-bottom: 6px; }
+  .testi-role { font-size: 0.85rem; color: #a5d6a7; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+  /* Footer CTA */
+  .footer-cta { background: linear-gradient(135deg, #0b1c0b 0%, #163616 60%, #2c632c 100%); padding: clamp(5rem,8vw,8rem) var(--pad); text-align: center; position: relative; overflow: hidden;}
+  .footer-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(76,175,80,0.15), transparent 60%); }
+  .footer-cta h2 { font-family: var(--serif); font-size: clamp(2.4rem,6vw,4.2rem); color: var(--white); line-height: 1.15; margin-bottom: 2.5rem; position: relative; z-index: 2; }
+  .footer-cta h2 em { color: #81c784; font-style: italic; }
+  .footer-cta .btn-red { padding: 20px 54px; font-size: 1.15rem; position: relative; z-index: 2; }
+
+  /* Footer */
+  footer { background: #050e05; color: rgba(255,255,255,0.6); padding: clamp(4rem,6vw,6rem) var(--pad) 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 3rem; max-width: var(--max); margin: 0 auto; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-brand h3 { font-family: var(--serif); color: var(--white); font-size: 2.2rem; margin-bottom: 1.5rem; }
+  .footer-brand p { font-size: 0.95rem; line-height: 1.8; max-width: 320px; }
+  .footer-col h4 { color: rgba(255,255,255,0.4); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .footer-col a { display: block; font-size: 0.95rem; color: rgba(255,255,255,0.7); margin-bottom: 14px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom { max-width: var(--max); margin: 2.5rem auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; font-size: 0.85rem; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .tab-content.active, .steps-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .stat-card { border-right: none; border-bottom: 1px solid rgba(44,99,44,0.1); }
+    .stat-card:last-child { border-bottom: none; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-form { flex-direction: column; }
+    .hero-form input[type="email"], .hero-form .btn-red { width: 100%; box-sizing: border-box; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .hero-inner > * { animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .hero-inner .tag { animation-delay: 0.1s; }
+  .hero-inner h1 { animation-delay: 0.2s; }
+  .hero-inner .hero-sub { animation-delay: 0.3s; }
+  .hero-inner .hero-form { animation-delay: 0.4s; }
+  .hero-inner .hero-image-row { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  ✨ Best-in-Class Outcomes: TGHC's member health outcomes are now published in an international journal. <a href="#">Read Publication →</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TGH Clinic</div>
+  <ul class="nav-links">
+    <li><a href="#outcomes">Outcomes</a></li>
+    <li><a href="#conditions">Conditions</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#advisors">Advisors</a></li>
+    <li><a href="#employers">Employers</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-outline">Log in</a>
+    <a href="#" class="btn btn-red">Know Your Risks</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-inner">
+    <span class="tag">Metabolic and Mind Health Programs</span>
+    <h1>Take charge wherever you are on the <em>health spectrum</em></h1>
+    <p class="hero-sub">Completely virtual coaching on diet, exercise, stress and sleep with proven outcomes focused on root cause reversal for Cardiovascular Disease, Diabetes, Obesity and Mental Health issues.</p>
+    
+    <div class="hero-image-row">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&q=80" alt="Happy member 1">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&q=80" alt="Active professional">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150&q=80" alt="Healthcare provider">
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=150&q=80" alt="Mindful patient">
+    </div>
+
+    <form class="hero-form" onsubmit="return false;">
+      <input type="email" placeholder="Enter your email address"/>
+      <button class="btn btn-red">Get in Touch →</button>
+    </form>
+  </div>
+</section>
+
+<!-- STATS RIBBON -->
+<section id="outcomes" class="stats-ribbon">
+  <div class="stat-header">
+    <h2>Proven and Published Health Outcomes</h2>
+    <p style="color: var(--text-muted); font-size: 1.15rem; margin-top: 10px;">Our members safely reduce their medications in a matter of weeks by tackling the root triggers of chronic illness.</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">4.8/5</div><div class="stat-label">Member Satisfaction Rating</div></div>
+    <div class="stat-card"><div class="stat-num">1.6%</div><div class="stat-label">Points Lower HbA1c<br/><span style="font-size:0.8rem; font-weight:400;">(from 8.1% to 6.5%)</span></div></div>
+    <div class="stat-card"><div class="stat-num">10%</div><div class="stat-label">Lower Systolic Blood Pressure</div></div>
+    <div class="stat-card"><div class="stat-num">20%</div><div class="stat-label">Reduction in Cholesterols</div></div>
+    <div class="stat-card"><div class="stat-num">50%</div><div class="stat-label">Lower Medications Usage</div></div>
+  </div>
+</section>
+
+<!-- EMPLOYER MARQUEE -->
+<div id="employers" class="logos-section">
+  <div class="logos-header">India's finest organizations entrust TGHC with their employee health</div>
+  <div class="logos-track">
+    <span class="logo-pill">ITC Limited</span>
+    <span class="logo-pill">Dr. Reddy's Laboratories</span>
+    <span class="logo-pill">Growcoms</span>
+    <span class="logo-pill">Novozymes</span>
+    <span class="logo-pill">TATA Coffee</span>
+    <span class="logo-pill">Synthite</span>
+    <!-- Duplicate for endless loop -->
+    <span class="logo-pill">ITC Limited</span>
+    <span class="logo-pill">Dr. Reddy's Laboratories</span>
+    <span class="logo-pill">Growcoms</span>
+    <span class="logo-pill">Novozymes</span>
+    <span class="logo-pill">TATA Coffee</span>
+    <span class="logo-pill">Synthite</span>
+  </div>
+</div>
+
+<!-- CONDITIONS MANAGED -->
+<section id="conditions" class="section section-off">
+  <div class="container">
+    <div class="section-header" style="max-width: 900px;">
+      <h2>Comprehensive, condition-specific care plans</h2>
+      <p>Our members achieve significant improvements within weeks by making small, enjoyable changes in their diet & lifestyle. They do this completely virtually alongside our personalized health coaches and doctors.</p>
+    </div>
+    
+    <div class="cards-grid">
+      <div class="benefit-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1576091160550-2173ff9e9e9c?w=600&q=80" alt="Cardiovascular Disease"></div>
+        <h3>Cardiovascular Disease</h3>
+        <p>Members actively lower their blood pressure, cholesterols, weight, inflammation, and stress to effectively lower their long-term CVD risks.</p>
+        <div class="benefit-links"><span class="chip">BP Control</span><span class="chip">Cholesterol</span></div>
+      </div>
+      
+      <div class="benefit-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Diabetes & Prediabetes"></div>
+        <h3>Diabetes & Prediabetes</h3>
+        <p>Diet, exercise, stress and sleep coaching along with specialized doctor consultations rapidly help members lower and stabilize their HbA1c levels.</p>
+        <div class="benefit-links"><span class="chip">HbA1c</span><span class="chip">Reversal</span></div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80" alt="Weight Loss"></div>
+        <h3>Weight Loss & Fitness</h3>
+        <p>Members safely attain target body composition and fat reduction through customized diet, physical exercise protocols, and positive psychology.</p>
+        <div class="benefit-links"><span class="chip">Waist Size</span><span class="chip">Fitness</span></div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&q=80" alt="Women's Health"></div>
+        <h3>Women's Health (PCOS)</h3>
+        <p>Women achieve sustainable hormonal balance and manage conditions like PCOS through specific dietary interventions and regular doctor check-ins.</p>
+        <div class="benefit-links"><span class="chip">PCOS</span><span class="chip">Hormones</span></div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1493836512294-502baa1986e2?w=600&q=80" alt="Digestive Health"></div>
+        <h3>Digestive Disorders</h3>
+        <p>Over 80% with gut health issues have improved symptoms. We provide diet, stress, and sleep coaching combined with allergy management.</p>
+        <div class="benefit-links"><span class="chip">Gut Health</span><span class="chip">Allergies</span></div>
+      </div>
+
+      <div class="benefit-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80" alt="Mind Health Issues"></div>
+        <h3>Mind Health Issues</h3>
+        <p>Integrated psychological counseling combined with nutrition and exercise protocols to see lasting changes in anxiety, fatigue, and stress levels.</p>
+        <div class="benefit-links"><span class="chip">Counseling</span><span class="chip">Stress Relief</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE PROGRAM TABS -->
+<section id="program" class="section tech-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>The Core Pillars of Root-Cause Reversal</h2>
+      <p>Transformative changes happen seamlessly when backed by medical science.</p>
+    </div>
+    
+    <div class="tabs-wrap">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('diet', this)">Diet & Nutrition</button>
+        <button class="tab-btn" onclick="switchTab('exercise', this)">Movement</button>
+        <button class="tab-btn" onclick="switchTab('stress', this)">Stress & Mindset</button>
+        <button class="tab-btn" onclick="switchTab('sleep', this)">Sleep Hygiene</button>
+      </div>
+
+      <div id="tab-diet" class="tab-content active">
+        <div class="tab-text">
+          <h3>Nutritional Biochemistry</h3>
+          <p>We do not enforce long fasts, alien foods, or fad diets. We analyze your body's biochemical responses and create highly personalized, continuous dietary adjustments that help control inflammation and insulin resistance, restoring your metabolic baseline.</p>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; color: var(--text-muted); font-size: 1.05rem;">
+            <li>✓ 70% of active members adopt mindful eating</li>
+            <li>✓ No revenue conflicts from pre-packed meals</li>
+            <li>✓ Tailored to individual cultural preferences</li>
+          </ul>
+          <a href="#" class="btn btn-red">Explore Nutrition Coaching</a>
+        </div>
+        <div class="tab-screen">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba82838?w=800&q=80" alt="Healthy Food">
+        </div>
+      </div>
+
+      <div id="tab-exercise" class="tab-content">
+        <div class="tab-text">
+          <h3>Exercise Physiology</h3>
+          <p>Physical activity isn't just about weight loss—it is a critical driver for metabolic disease reversal. Our coaches implement realistic, phased exercise regimes that improve cardiovascular efficiency and musculoskeletal strength without risking injury or exhaustion.</p>
+          <a href="#" class="btn btn-red">Start Moving Better</a>
+        </div>
+        <div class="tab-screen">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80" alt="Yoga and Exercise">
+        </div>
+      </div>
+
+      <div id="tab-stress" class="tab-content">
+        <div class="tab-text">
+          <h3>Positive Psychology</h3>
+          <p>Chronic stress triggers hormonal cascades that worsen everything from blood sugar to blood pressure. Our behavioral counseling provides practical toolkits and mindfulness strategies designed to help you detach from triggers and regain mental clarity.</p>
+          <a href="#" class="btn btn-red">Discover Counseling</a>
+        </div>
+        <div class="tab-screen">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80" alt="Mindfulness">
+        </div>
+      </div>
+
+      <div id="tab-sleep" class="tab-content">
+        <div class="tab-text">
+          <h3>Sleep Coaching</h3>
+          <p>Chronic fatigue and tiredness severely impact your productivity and repair processes. Proper sleep architecture is essential for hormone balance. We provide actionable, science-based sleep coaching to completely revitalize your daily energy levels.</p>
+          <a href="#" class="btn btn-red">Improve Your Sleep</a>
+        </div>
+        <div class="tab-screen">
+          <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=800&q=80" alt="Deep Sleep Environment">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH (How do we differ) -->
+<section class="section steps-section">
+  <div class="container">
+    <div class="steps-grid">
+      <div class="steps-left">
+        <h2>How do we deliver superior outcomes?</h2>
+        <p>Our methodology safely integrates nutrition, pharmacology, and physiology. It doesn’t just reverse symptoms—it extends overall lifespan by preventing chronic comorbidities and vastly enhancing quality of life.</p>
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80" alt="Doctor Chart" style="border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.1); margin-top: 2rem;">
+      </div>
+      <div class="steps-right">
+        <div class="step-item">
+          <h4>Root Cause Focused</h4>
+          <p>We target the root cause of conditions alongside your doctor instead of merely managing superficial symptoms.</p>
+        </div>
+        <div class="step-item">
+          <h4>Lasting results with small changes</h4>
+          <p>Enjoyable, phased changes instead of risky procedures like surgery, long fasts, or unsustainable exercise regimens.</p>
+        </div>
+        <div class="step-item">
+          <h4>Member-centric with no conflicts</h4>
+          <p>Privacy by design. No "batches". No revenue from labs, pharma, or glucometers ensuring completely unbiased clinical advice.</p>
+        </div>
+        <div class="step-item">
+          <h4>Safe and science-led</h4>
+          <p>Aligned with top medical guidelines utilizing the latest, peer-reviewed, evidence-based science. Absolutely no gimmicks!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVISORS GRID -->
+<section id="advisors" class="section advisors-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Expert Scientific Advisory Board</h2>
+      <p>Our doctor advisors are proven leaders in cardiology, endocrinology, nephrology, psychiatry, and internal medicine. They actively shape and oversee our clinical protocols.</p>
+    </div>
+    <div class="advisors-grid">
+      <div class="advisor-card">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&q=80" alt="Dr. Avery" class="advisor-img">
+        <h3>Cardiology</h3>
+        <p>Advisory Panel</p>
+      </div>
+      <div class="advisor-card">
+        <img src="https://images.unsplash.com/photo-1594824436951-7f12bc41553a?w=200&q=80" alt="Dr. Smith" class="advisor-img">
+        <h3>Endocrinology</h3>
+        <p>Advisory Panel</p>
+      </div>
+      <div class="advisor-card">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&q=80" alt="Dr. Jenkins" class="advisor-img">
+        <h3>Psychiatry</h3>
+        <p>Advisory Panel</p>
+      </div>
+      <div class="advisor-card">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&q=80" alt="Dr. Adams" class="advisor-img">
+        <h3>Nephrology</h3>
+        <p>Advisory Panel</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testi-section">
+  <h2 class="testi-title">Stories of Transformation</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-quote">"HbA1c reduced from 9 to 6.9. Better sleep quality. Started doing Yoga every day. Completely stopped all insulin injections. Eliminated episodes of hypoglycemia. Reduced bad cholesterols by 40%. Brain fog gone! Lost weight and reduced waist circumference."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=150&q=80" alt="Member Name"></div>
+        <div>
+          <div class="testi-name">Reversed Diabetes</div>
+          <div class="testi-role">TGHC Community Member</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"As a former GM of HR at ITC Limited, Group Head and Divisional CEO, I always felt the need to engage my team members on genuine outcomes-led wellbeing programs. TGHC has filled that gap in a way that delivers both health outcomes and employee engagement."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80" alt="Sanjiv Rangrass"></div>
+        <div>
+          <div class="testi-name">Sanjiv Rangrass</div>
+          <div class="testi-role">Former Division CEO, ITC Limited</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Our journey with TGHC started with our personal health. TGHC is now adopted by the entire team. The rigour with which the TGHC team drives engagement & awareness is outstanding. Their omnichannel model is what is unique about them."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&q=80" alt="George Kurian"></div>
+        <div>
+          <div class="testi-name">George Kurian</div>
+          <div class="testi-role">CEO, Co-Founder, Growcoms</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta">
+  <h2>You can change your life.<br/>Begin your <em>health journey</em> today.</h2>
+  <a href="#" class="btn btn-red">Enroll in the Program &nbsp;→</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>TGHC</h3>
+      <p>Surge Health India Private Limited. Delivering safe, science-led and personalized health coaching powered by technology to reverse chronic conditions.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Success Stories</a>
+      <a href="#">Employers</a>
+      <a href="#">Resource Center</a>
+      <a href="#">Refunds & Cancellation</a>
+    </div>
+    <div class="footer-col">
+      <h4>Conditions</h4>
+      <a href="#">Cardiovascular Disease</a>
+      <a href="#">Diabetes & Prediabetes</a>
+      <a href="#">Weight Loss & Obesity</a>
+      <a href="#">Women's Health (PCOS)</a>
+      <a href="#">Digestive Health</a>
+    </div>
+    <div class="footer-col">
+      <h4>Members</h4>
+      <a href="#">Log In / My Profile</a>
+      <a href="#">Know Your Risks</a>
+      <a href="#">Contact Us</a>
+      <a href="#">info@tghclinic.com</a>
+      <a href="#">+91 6303046541</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2023 all rights reserved. Surge Health India Private Limited is a wholly owned subsidiary of TGHC Technologies Inc., Delaware.</p>
+    <div style="display:flex;gap:16px;font-size:0.85rem;">
+      <a href="#" style="color:rgba(255,255,255,0.6);">Privacy Policy</a>
+      <a href="#" style="color:rgba(255,255,255,0.6);">Terms & Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Script for interactive tech tabs
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Fade up animation on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.benefit-card, .step-item, .testi-card, .advisor-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
